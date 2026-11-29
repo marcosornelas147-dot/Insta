@@ -1,0 +1,6 @@
+{
+  "name": "InstaVibe",
+  "description": "Rede social de compartilhamento de fotos, stories, curtidas, comentários e perfis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

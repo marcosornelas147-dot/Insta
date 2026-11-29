@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private owner-only user profile document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "username": { "type": "string", "description": "Unique handle without @." },
+        "displayName": { "type": "string", "description": "Display name shown on profile." },
+        "bio": { "type": "string", "description": "User biography." },
+        "avatarUrl": { "type": "string", "description": "HTTPS avatar photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "username", "displayName", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII creator profile visible to signed-in users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the profile owner." },
+        "username": { "type": "string", "description": "Public handle." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "bio": { "type": "string", "description": "Public biography." },
+        "avatarUrl": { "type": "string", "description": "Public avatar photo URL." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Visibility flag for rule-aligned list queries." },
+        "followersCount": { "type": "integer", "description": "Number of followers." },
+        "followingCount": { "type": "integer", "description": "Number of followed accounts." },
+        "postsCount": { "type": "integer", "description": "Number of published posts." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "username", "displayName", "visibility", "followersCount", "followingCount", "postsCount", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A social photo post in the feed.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Firebase Auth UID of the post author." },
+        "authorUsername": { "type": "string", "description": "Author handle at publish time." },
+        "authorDisplayName": { "type": "string", "description": "Author display name." },
+        "authorAvatarUrl": { "type": "string", "description": "Optional author avatar URL." },
+        "caption": { "type": "string", "description": "Post caption text." },
+        "location": { "type": "string", "description": "Optional location label." },
+        "category": { "type": "string", "description": "Explore category tag." },
+        "presetKey": { "type": "string", "description": "Optional built-in photo key." },
+        "imageData": { "type": "string", "description": "Optional Base64-encoded compressed JPEG." },
+        "filterName": { "type": "string", "description": "Applied photo filter name." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Post visibility." },
+        "likesCount": { "type": "integer", "description": "Aggregate likes counter." },
+        "commentsCount": { "type": "integer", "description": "Aggregate comments counter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["authorId", "authorUsername", "authorDisplayName", "caption", "category", "filterName", "visibility", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like marker document under a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user who liked the post." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Parent post ID." },
+        "authorId": { "type": "string", "description": "UID of comment author." },
+        "authorUsername": { "type": "string", "description": "Handle of comment author." },
+        "authorAvatarUrl": { "type": "string", "description": "Optional avatar URL." },
+        "text": { "type": "string", "description": "Comment body." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Visibility aligned with parent post." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["postId", "authorId", "authorUsername", "text", "visibility", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Ephemeral-style visual story card.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "UID of story author." },
+        "authorUsername": { "type": "string", "description": "Author handle." },
+        "authorAvatarUrl": { "type": "string", "description": "Optional author avatar URL." },
+        "caption": { "type": "string", "description": "Optional story caption." },
+        "presetKey": { "type": "string", "description": "Optional built-in photo key." },
+        "imageData": { "type": "string", "description": "Optional Base64-encoded compressed JPEG." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Story visibility." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["authorId", "authorUsername", "visibility", "createdAt"]
+    },
+    "UserPostRef": {
+      "title": "UserPostRef",
+      "description": "Reference to a post liked or saved by the user.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "Referenced post ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "UserFollowRef": {
+      "title": "UserFollowRef",
+      "description": "Reference to an account followed by the user.",
+      "type": "object",
+      "properties": {
+        "targetUserId": { "type": "string", "description": "ID or handle key of followed creator." },
+        "targetUsername": { "type": "string", "description": "Username of followed creator." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["targetUserId", "targetUsername", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only user profile settings."
+    },
+    "/users/{userId}/liked_posts/{postId}": {
+      "schema": { "$ref": "#/entities/UserPostRef" },
+      "description": "Posts liked by the user."
+    },
+    "/users/{userId}/saved_posts/{postId}": {
+      "schema": { "$ref": "#/entities/UserPostRef" },
+      "description": "Posts bookmarked by the user."
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/UserFollowRef" },
+      "description": "Creators followed by the user."
+    },
+    "/users/{userId}/showcase_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "User comments on curated showcase posts."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII creator profiles."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Community photo posts."
+    },
+    "/posts/{postId}/likes/{likeUserId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Atomic per-user like markers for posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments on community posts."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Community stories."
+    }
+  }
+}

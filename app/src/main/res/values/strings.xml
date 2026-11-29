@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">InstaVibe</string>
+    <string name="sign_in_with_google">Entrar com o Google</string>
+    <string name="auth_tagline">Compartilhe momentos, inspire histórias e descubra olhares reais.</string>
+    <string name="nav_feed">Início</string>
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_create">Publicar</string>
+    <string name="nav_reels">Reels</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="your_story">Seu story</string>
+    <string name="comments_title">Comentários</string>
+    <string name="add_comment_hint">Adicione um comentário…</string>
+    <string name="edit_profile">Editar perfil</string>
+    <string name="share_profile">Compartilhar perfil</string>
+    <string name="sign_out">Sair da conta</string>
+    <string name="follow">Seguir</string>
+    <string name="following">Seguindo</string>
+</resources>
